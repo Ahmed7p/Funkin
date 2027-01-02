@@ -446,8 +446,9 @@ class AssetEditorPropertiesToolbox extends AssetEditorBaseToolbox
     animList.onChange = function(_)
     {
       if (refreshing) return;
-      currentAnimName = animList.selectedItem?.text;
-      refreshAnimationDetails();
+      var curAnim:Null<String> = animList.selectedItem?.text;
+      if (curAnim == null) return;
+      selectAnimation(curAnim);
     };
 
     animAdd.onClick = function(_)
